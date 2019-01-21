@@ -12,7 +12,7 @@ An overview of the differences between spec.alpha and spec-alpha2.
   * Anonymous functions can't be used directly but can be quoted: 
     * `(s/conform '#(> % 10) 100)`
   * Functions that return a spec object can be wrapped in an anonymous function and quoted:
-    * `(s/conform '#(seqable-of int?) [100])` 
+    * `(s/conform '#((seqable-of int?) %) [100])` 
 
 ## Creating Specs Programmatically
 
