@@ -41,7 +41,7 @@ Custom spec ops can now be created and installed with a two-step process. First,
 Second, calls to `spec*` get routed (via the spec name) to the multimethod `create-spec` that actually creates the spec by reifying the Spec protocol:
 
 ```clojure
-(defmethod create-spec
+(defmethod create-spec 'my-ns/my-spec
   [[_ & opts]]
   (reify Spec
     ...))
