@@ -21,11 +21,16 @@ The new `s/spec*` functional entry point can be used to construct spec objects f
 ```clojure
 (require '[clojure.spec-alpha2 :as s])
 
-(defn make-keys-spec [keys]
-  (s/spec* (list `s/keys :req (vec keys))))
+(defn or-of
+  "Make or spec where tags match names"
+  [& spec-names]
+  (let [tag-names (->> spec-names (map name) (map keyword))]
+    (s/spec* (cons `s/or (interleave tag-names spec-names)))))
 
-(s/explain (make-keys-spec #{::a ::b}) {::a 1})
-;; #:user{:a 1} - failed: (contains? % :user/b)
+(s/def ::a int?)
+(s/def ::b keyword?)
+(s/conform (or-of ::a ::b) 100)
+;; [:a 100]
 ```
 
 ## Implementing Custom Specs
