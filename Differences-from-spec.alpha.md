@@ -1,18 +1,27 @@
-An overview of the differences between spec.alpha and spec-alpha2.
+A summary of differences between spec.alpha and spec-alpha2. Everything is subject to change as spec-alpha2 is a work in progress.
 
-## Creating Specs with Spec Ops
+## Symbolic specs
 
-* Specs created with spec or regex ops (`and`, `or`, `tuple`, `cat`, etc) must now be only data (symbols, sets, keywords, and lists), no function objects
+spec 1 defined a language of spec forms (like `s/and`) to define specs. These specs were implemented as macros taking both evaluated objects (symbols or functions) and nested spec forms. The api call `s/form` would produce a symbolic spec from a spec object. One downside of this approach is that the reliance on macros made it challenging to programmatically construct spec forms without using eval or additional macros.
 
-## Calling the Spec API
+In spec 2, we are more strictly separating the worlds of symbolic specs and spec objects. Symbolic specs consist **only** of:
 
-* As mentioned above, the spec API functions can no longer be invoked with things that evaluate to a function object, only with data that defines a spec.
-  * Symbols can't be used directly but can be quoted: 
-    * `(s/conform 'int? 10)`
-  * Anonymous functions can't be used directly but can be quoted: 
-    * `(s/conform '#(> % 10) 100)`
-  * Functions that return a spec object can be wrapped in an anonymous function and quoted:
-    * `(s/conform '#((seqable-of int?) %) [100])` 
+* Spec forms (lists/seqs), with spec op in function position, composed of other symbolic specs
+* Qualified keywords (names that can be looked up in the registry)
+* Qualified symbols (predicate function references)
+* Sets of constant values (an enumeration)
+
+The function `s/spec*` takes symbolic specs and returns spec objects (extensions of the Spec protocol) for runtime use. `s/form` is the inverse operation, which takes a spec object and returns a symbolic spec.
+
+The spec forms are themselves macros, which expand to a call to `spec*` on themselves. The only modification made is that spec form macros accept symbols that are not fully-qualified and will qualify ("explicate") them in the namespace context where they are invoked (at compile-time). This is a convenience for people writing spec forms.
+
+The spec registry is a stateful runtime construct that provides a mapping from spec names (either qualified keywords or qualified symbols) to spec objects. A new function `s/register` has been added that adds a mapping from name to spec object. `s/def` is a helpful wrapper macro for `s/register` that understands how to interpret all kinds of symbolic specs (not just spec forms), including symbols and sets, which will be wrapped in the helper `s/spec` spec op.
+
+The spec API functions (`valid?`, `conform`, `explain`, etc) now accept only keywords (spec names), and spec objects. Spec 1 accepted things like function objects (evaluated symbols or anonymous functions) as well - those now must be explicitly wrapped in `s/spec` forms. 
+
+## Nested regex contexts
+
+Regex specs (`cat`, `alt`, `*`, `+`, `?`, etc) combine to describe a single sequential collection. If the collection contains a nested collection, something needs to be inserted to prevent that combination. In spec 1, this was done with the `s/spec` macro. In spec 2, a new `s/nest` operation serves this purpose and is used only for this.
 
 ## Creating Specs Programmatically
 
