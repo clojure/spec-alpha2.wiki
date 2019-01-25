@@ -60,3 +60,7 @@ Second, calls to `spec*` get routed (via the spec name) to the multimethod `crea
   (reify Spec
     ...))
 ```
+
+## Clojure integration
+
+Because Clojure itself does not know about spec-alpha2, certain integration features will not work as expected (`doc` won't see the registry, error stack reporting may not print the correct failure location during instrumentation, and macros will not be automatically checked).
