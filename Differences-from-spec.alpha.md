@@ -69,7 +69,7 @@ user=> (gen/sample (s/gen ::zip))
 
 ### Full spec ops
 
-Custom spec ops can now be created and installed with a two-step process. First, create a spec op macro that explicates (fully-qualifies) a form and invokes the functional interface:
+Custom spec ops can be created and installed with a two-step process. First, create a spec op macro that explicates (fully-qualifies) a form and invokes the functional interface:
 
 ```clojure
 (defmacro my-spec
@@ -85,6 +85,8 @@ Second, calls to `spec*` get routed (via the spec name) to the multimethod `crea
   (reify Spec
     ...))
 ```
+
+Because this requires implementing the full Spec protocol, this is a significantly higher effort and something that should only be used for new spec ops that can't easily be created as combinations of the core ops.
 
 ## Clojure integration
 
