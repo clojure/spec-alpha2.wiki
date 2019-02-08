@@ -44,6 +44,31 @@ The new `s/spec*` functional entry point can be used to construct spec objects f
 
 ## Implementing Custom Specs
 
+### Simple spec ops
+
+It's common to need a parameterized custom spec op and these can now easily be created with `s/defop`. Ops created with `s/defop` are defined by a parameterized specs, have the form you'd expect, and can optionally provide a custom generator (otherwise will use gen from the spec provided). They conform/unform based on the spec definition.
+
+```clojure
+(s/defop bounded-string
+  "Specs a string with bounded size."
+  [min max]
+  :gen #(gen/fmap str (s/gen (s/int-in 10000 100000)))
+  (s/and string? #(<= min (count %) max)))
+
+user=> (s/def ::zip (bounded-string 5 9))
+:user/zip
+user=> (s/form ::zip)
+(user/bounded-string 5 9)
+user=> (s/conform ::zip "90210")
+"90210"
+user=> (s/explain ::zip "9021")
+"9021" - failed: (<= 5 (count %) 9) spec: :user/zip
+user=> (gen/sample (s/gen ::zip))
+("10000" "10001" "10000" "10001" "10002" "10015" "10017" "10005" "10003" "10000")
+```
+
+### Full spec ops
+
 Custom spec ops can now be created and installed with a two-step process. First, create a spec op macro that explicates (fully-qualifies) a form and invokes the functional interface:
 
 ```clojure
