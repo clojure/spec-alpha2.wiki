@@ -55,7 +55,7 @@ It's common to need a parameterized custom spec op and these can now easily be c
 
 ```clojure
 (s/defop bounded-string
-  "Specs a string with bounded size (min inclusive, max exclusive)"
+  "Specs a string with bounded size (<= min (count string) max)"
   [min max]
   (s/and string? #(<= min (count %) max)))
 
