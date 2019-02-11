@@ -67,6 +67,8 @@ user=> (s/conform ::first-name "Homer")
 "Homer"
 user=> (s/explain ::first-name "")
 "" - failed: (<= 1 (count %) 20) spec: :user/first-name
+user=> (gen/sample (s/gen ::first-name))
+("q" "q" "0" "O" "vABF" "tk7Dh" "b" "vGn8t7" "Zvaa" "Ycv6M8QBq")
 ```
 
 ### Full spec ops
