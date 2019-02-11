@@ -50,21 +50,18 @@ It's common to need a parameterized custom spec op and these can now easily be c
 
 ```clojure
 (s/defop bounded-string
-  "Specs a string with bounded size."
+  "Specs a string with bounded size (min inclusive, max exclusive)"
   [min max]
-  :gen #(gen/fmap str (s/gen (s/int-in 10000 100000)))
   (s/and string? #(<= min (count %) max)))
 
-user=> (s/def ::zip (bounded-string 5 9))
-:user/zip
-user=> (s/form ::zip)
-(user/bounded-string 5 9)
-user=> (s/conform ::zip "90210")
-"90210"
-user=> (s/explain ::zip "9021")
-"9021" - failed: (<= 5 (count %) 9) spec: :user/zip
-user=> (gen/sample (s/gen ::zip))
-("10000" "10001" "10000" "10001" "10002" "10015" "10017" "10005" "10003" "10000")
+user=> (s/def ::first-name (bounded-string 1 20))
+:user/first-name
+user=> (s/form ::first-name)
+(user/bounded-string 1 20)
+user=> (s/conform ::first-name "Homer")
+"Homer"
+user=> (s/explain ::first-name "")
+"" - failed: (<= 1 (count %) 20) spec: :user/first-name
 ```
 
 ### Full spec ops
