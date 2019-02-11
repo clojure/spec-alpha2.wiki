@@ -41,7 +41,7 @@ The new `s/spec*` functional entry point can be used to construct spec objects f
 (s/conform (or-of ::a ::b) 100)
 ;; [:a 100]
 
-;; Register using the functional registration function, not s/def
+;; Register using the functional s/register, not s/def
 (s/register ::x (or-of ::a ::b))
 (s/form ::x)
 ;; (clojure.spec-alpha2/or :a :user/a :b :user/b)
