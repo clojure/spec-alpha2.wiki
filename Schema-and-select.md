@@ -61,7 +61,7 @@ Some helper functions have been added (these are largely analogous to the simila
 
 There is also a new protocol clojure.spec-alpha2.protocols/Schema.
 
-== Select
+## Select
 
 `s/select` is a spec op that uses a schema to define the world of possible keys and a selection pattern to specify the particular keys (and sub-keys for nested maps) are required in a particular context.
 
