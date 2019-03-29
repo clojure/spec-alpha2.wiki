@@ -175,6 +175,15 @@ The wildcard selection pattern indicates that all keys are required:
 ;;    #:user{:first "t2", :id 1, :last "72", :addr #:user{:state "35M", :city "3B"}})
 ```
 
+And a nested example:
+
+```clojure
+(gen/sample (s/gen (s/select ::user [* {::addr [*]}])) 3)
+;;=>  (#:user{:first "", :id 0, :last "", :addr #:user{:city "", :street "", :state "", :zip 0}}
+;;     #:user{:first "", :id -1, :last "n", :addr #:user{:city "0", :street "N", :state "", :zip -1}}
+;;     #:user{:first "H9", :id -1, :last "", :addr #:user{:city "n", :street "60", :state "O", :zip -1}})
+```
+
 ## Unqualified keys
 
 As mentioned above in the schema selection, the schema can supply a set of unqualified keys and the specs to use with them as well:
