@@ -69,11 +69,11 @@ General form: `(s/select schema selection?)`
 
 * schema (required) - can be a registered schema name, schema form (like s/union), or literal schema
 * selection (optional)
-** if not supplied, all keys are optional (this doesn't say much)
-** or vector of
-*** `*`, the wildcard symbol
-*** required keys (qualified or unqualified keywords)
-*** optional subselections (maps of optional keyword to a selection pattern)
+  * if not supplied, all keys are optional (this doesn't say much)
+  * or vector of
+    * `*`, the wildcard symbol
+    * required keys (qualified or unqualified keywords)
+    * optional subselections (maps of optional keyword to a selection pattern)
 
 ### get-movie-times
 
