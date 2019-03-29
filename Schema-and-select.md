@@ -164,9 +164,11 @@ In the case of no selection pattern, all elements are optional. Not much use for
 ;;    #:user{:last "s", :id -2})
 ```
 
+Note: nested optional stuff not showing up right now - that's in work.
+
 ### Wildcard
 
-wip
+wip, also not fully working yet
 
 ## Known issues
 
