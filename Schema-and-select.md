@@ -158,19 +158,32 @@ In the case of no selection pattern, all elements are optional. Not much use for
 ```clojure
 (gen/sample (s/gen (s/select ::user)) 5)
 ;;=> ({}
-;;    #:user{:first "m"}
-;;    #:user{:last "", :first "mB"}
-;;    #:user{:id -1, :first "iT"}
-;;    #:user{:last "s", :id -2})
+;;    #:user{:addr #:user{:state "H"}, :last "2"}
+;;    #:user{:addr #:user{:zip 0, :state "2", :street "98z", :city "f"}, :last "j", :first "K"}
+;;    #:user{:addr {}, :id -2}
+;;    #:user{:last "", :id -23, :first ""})
 ```
 
-Note: nested optional stuff not showing up right now - that's in work.
+## Wildcard
 
-# Wildcard
+The wildcard selection pattern indicates that all keys are required:
 
-wip, also not fully working yet
+```clojure
+(gen/sample (s/gen (s/select ::user [*])) 3)
+;;=> (#:user{:first "", :id -1, :last "", :addr #:user{:zip 0, :state "", :street "", :city ""}}
+;;    #:user{:first "r9", :id 1, :last "4i", :addr {}}
+;;    #:user{:first "t2", :id 1, :last "72", :addr #:user{:state "35M", :city "3B"}})
+```
 
-# Known issues
+## Unqualified keys
 
-* Some parts of nested map gen still not working correctly
-* Generation with unqualified key schemas is still wip
+As mentioned above in the schema selection, the schema can supply a set of unqualified keys and the specs to use with them as well:
+
+```clojure
+(gen/sample (s/gen (s/select {:a int? :b keyword?} [:a])) 5)
+;;=> ({:b :C, :a -1}
+;;    {:b :f_/s!, :a -1}
+;;    {:b :J8.M+/+88, :a -1}
+;;    {:a -2}
+;;    {:b :IEcw.l?/X, :a -1})
+```
