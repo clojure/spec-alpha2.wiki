@@ -4,13 +4,13 @@ This is an overview of the new schema and select in spec-alpha2. Everything is s
 
 It is probably useful to watch ["Maybe Not"](https://www.youtube.com/watch?v=YR5WdGrpoug) by Rich Hickey to get a deeper look at some of the issues from spec.alpha we are trying to resolve.
 
-All example below assume spec  namespaces have been loaded:
+All examples below assume spec namespaces have been loaded:
 
 `(require '[clojure.spec-alpha2 :as s] '[clojure.spec-alpha2.gen :as gen])`
 
 # Schemas
 
-It is common to have sets of keys that work together to describe the attributes of an entity (User, Company, Order, etc). In spec.alpha, `s/keys` was used to define required and optional attributes. In spec-alpha2, the optionality of these attributes comes out of the selection and *schemas* are used just to capture the full set of keys that "travel together" to describe one thing. Schemas do not define "required" or "optional" - it's up to selections to declare this in a context.
+It is common to have sets of keys that work together to describe the attributes of an entity (User, Company, Order, etc). In spec.alpha, `s/keys` was used to define required and optional attributes. In spec-alpha2, the optionality of these attributes comes out of the selection and *schemas* are used to aggregate attributes into groups that "travel together" to describe one thing. Schemas do not define "required" or "optional" - it's up to selections to declare this in a context.
 
 Schemas have both a symbolic form, and an object form (same as specs). Schemas are also named with fully-qualified keywords and schema objects are managed at runtime in the registry. Note that schemas are NOT specs and cannot be used as specs in the spec API (for checking valid?, conform, explain, gen, etc).
 
