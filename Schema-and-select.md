@@ -10,9 +10,9 @@ All examples below assume spec namespaces have been loaded:
 
 # Schemas
 
-It is common to have sets of keys that work together to describe the attributes of an entity (User, Company, Order, etc). In spec.alpha, `s/keys` was used to define required and optional attributes. In spec-alpha2, the optionality of these attributes comes out of the selection and *schemas* are used to aggregate attributes into groups that "travel together" to describe one thing. Schemas do not define "required" or "optional" - it's up to selections to declare this in a context.
+It is common to have aggregates of keys that work together to describe the attributes of an entity (User, Company, Order, etc). In spec.alpha, `s/keys` was used to define required and optional attributes. In spec-alpha2, the optionality of these attributes comes out of the selection and *schemas* are used to aggregate attributes into groups that "travel together" to describe one thing. Schemas do not define "required" or "optional" - it's up to selections to declare this in a context.
 
-Schemas have both a symbolic form, and an object form (same as specs). Schemas are also named with fully-qualified keywords and schema objects are managed at runtime in the registry. Note that schemas are NOT specs and cannot be used as specs in the spec API (for checking valid?, conform, explain, gen, etc).
+Schemas have both a symbolic form, and an object form (same as specs). Schemas are also named with fully-qualified keywords and schema objects are managed at runtime in the registry. Schemas are also specs and can be used as such in the API. In spec 1 terms, they are similar to an s/keys with only :opt or :opt-un keys (no :req or :req-un).
 
 ## Literal schemas
 
@@ -56,8 +56,6 @@ Some helper functions have been added (these are largely analogous to the simila
 
 * `schema*` - takes an explicated symbolic schema and returns a schema object
 * `schema?` - checks whether an object is a schema object
-* `get-schema` - gets a schema object from the registry (`s/def` is used to put schemas in the registry)
-* `create-schema` - SPI for implementors - an open multimethod for extending to new `schema` forms
 
 There is also a new protocol clojure.spec-alpha2.protocols/Schema.
 
