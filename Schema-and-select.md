@@ -50,6 +50,19 @@ In addition to `s/schema`, you can use `s/union` to combine schemas, which are e
 (s/def ::company-addr (s/union ::addr [::company ::suite]))
 ```
 
+## Schema gen
+
+In the case of a schema, all elements are optional, and the generator will produce any combination:
+
+```clojure
+(gen/sample (s/gen ::user) 5)
+;;=> ({}
+;;    #:user{:addr #:user{:state "H"}, :last "2"}
+;;    #:user{:addr #:user{:zip 0, :state "2", :street "98z", :city "f"}, :last "j", :first "K"}
+;;    #:user{:addr {}, :id -2}
+;;    #:user{:last "", :id -23, :first ""})
+```
+
 ## Helper functions
 
 Some helper functions have been added (these are largely analogous to the similar functions for symbolic specs and spec objects):
@@ -63,15 +76,13 @@ There is also a new protocol clojure.spec-alpha2.protocols/Schema.
 
 `s/select` is a spec op that uses a schema to define the world of possible keys and a selection pattern to specify the particular keys (and sub-keys for nested maps) are required in a particular context.
 
-General form: `(s/select schema selection?)`
+General form: `(s/select schema selection)`
 
 * schema (required) - can be a registered schema name, schema form (like s/union), or literal schema
-* selection (optional)
-  * if not supplied, all keys are optional (this doesn't say much)
-  * or vector of
-    * `*`, the wildcard symbol
-    * required keys (qualified or unqualified keywords)
-    * optional subselections (maps of optional keyword to a selection pattern)
+* selection (required) - vector of
+  * `*`, the wildcard symbol
+  * required keys (qualified or unqualified keywords)
+  * optional subselections (maps of optional keyword to a selection pattern)
 
 ## get-movie-times
 
@@ -147,19 +158,6 @@ And it gens as well (notice differences from previous):
 ;;=> (#:user{:first "", :last "", :addr #:user{:city "", :street "", :state "", :zip 0}}
 ;;    #:user{:first "i", :last "", :addr #:user{:city "V", :street "v", :state "", :zip 0}}
 ;;    #:user{:id -1, :first "58MF", :last "", :addr #:user{:city "tQ", :street "c5", :state "q", :zip -1}})
-```
-
-## Optional selection
-
-In the case of no selection pattern, all elements are optional. Not much use for validation (although all keys will be validated, just like s/keys), but fun for gen:
-
-```clojure
-(gen/sample (s/gen (s/select ::user)) 5)
-;;=> ({}
-;;    #:user{:addr #:user{:state "H"}, :last "2"}
-;;    #:user{:addr #:user{:zip 0, :state "2", :street "98z", :city "f"}, :last "j", :first "K"}
-;;    #:user{:addr {}, :id -2}
-;;    #:user{:last "", :id -23, :first ""})
 ```
 
 ## Wildcard
