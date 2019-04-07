@@ -86,12 +86,12 @@ Nested unqualified schemas are supported as well:
 
 (gen/sample (s/gen ::order) 5)
 ;; ({:due-date #inst "1970-01-01T00:00:00.000-00:00"} 
-    {} 
-    {:purchaser "", :due-date #inst "1969-12-31T23:59:59.999-00:00", 
-     :line-items [{:item-id 2, :quantity 0}]} 
-    {:purchaser "0"}
-    {:due-date #inst "1969-12-31T23:59:59.999-00:00", 
-     :line-items [{:quantity 1} {} {:item-id 2, :quantity 3}]})
+;;  {} 
+;;  {:purchaser "", :due-date #inst "1969-12-31T23:59:59.999-00:00", 
+;;   :line-items [{:item-id 2, :quantity 0}]} 
+;;  {:purchaser "0"}
+;;  {:due-date #inst "1969-12-31T23:59:59.999-00:00", 
+;;   :line-items [{:quantity 1} {} {:item-id 2, :quantity 3}]})
 ```
 
 ## Helper functions
