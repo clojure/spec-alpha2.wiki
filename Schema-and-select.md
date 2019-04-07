@@ -32,7 +32,7 @@ Typically you will either see all qualified keywords (use the vector form) or al
 
 The above literal forms can be used directly in a spec (like `s/select`), but must be wrapped in an `s/schema` form to serve as a symbolic schema (similar to the use of `s/spec` for wrapping a symbolic predicate). 
 
-For example, to define and store a schema in the registry:
+For example, to define and store schemas in the registry:
 
 ```clojure
 (s/def ::street string?)
@@ -40,7 +40,14 @@ For example, to define and store a schema in the registry:
 (s/def ::state string?) ;; simplified
 (s/def ::zip int?) ;; simplified
 (s/def ::addr (s/schema [::street ::city ::state ::zip]))
+
+(s/def ::id int?)
+(s/def ::first string?)
+(s/def ::last string?)
+(s/def ::user (s/schema [::id ::first ::last ::addr]))
 ```
+
+### Unions
 
 In addition to `s/schema`, you can use `s/union` to combine schemas, which are either schema names, literal schemas, or schema forms:
 
@@ -86,22 +93,7 @@ General form: `(s/select schema selection)`
 
 ## get-movie-times
 
-Based on the following schemas (same as the ones from "Maybe Not" talk):
-
-```clojure
-(s/def ::street string?)
-(s/def ::city string?)
-(s/def ::state string?) ;; simplified
-(s/def ::zip int?) ;; simplified
-(s/def ::addr (s/schema [::street ::city ::state ::zip]))
-
-(s/def ::id int?)
-(s/def ::first string?)
-(s/def ::last string?)
-(s/def ::user (s/schema [::id ::first ::last ::addr]))
-```
-
-The "get-movie-times" example where you need to know a user's id and zip code for lookup. The selection pattern here requires that both ::id and ::addr exist, and if ::addr exists, it must contain ::zip.
+Continuing with the schemas above (which are the same as the ones from "Maybe Not" talk), consider the "get-movie-times" example where you need to know only a user's id and zip code for lookup. The selection pattern here requires that both ::id and ::addr exist, and if ::addr exists, it must contain ::zip.
 
 ```clojure
 ;; get-movie-times
