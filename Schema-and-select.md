@@ -47,7 +47,7 @@ For example, to define and store schemas in the registry:
 (s/def ::user (s/schema [::id ::first ::last ::addr]))
 ```
 
-### Unions
+## Unions
 
 In addition to `s/schema`, you can use `s/union` to combine schemas, which are either schema names, literal schemas, or schema forms:
 
@@ -68,6 +68,30 @@ In the case of a schema, all elements are optional, and the generator will produ
 ;;    #:user{:addr #:user{:zip 0, :state "2", :street "98z", :city "f"}, :last "j", :first "K"}
 ;;    #:user{:addr {}, :id -2}
 ;;    #:user{:last "", :id -23, :first ""})
+```
+
+## Unqualified keys
+
+Nested unqualified schemas are supported as well:
+
+```clojure
+(s/def ::order 
+  (s/schema {:purchaser string? 
+             :due-date inst?
+             :line-items (s/coll-of (s/schema {:item-id pos-int? 
+                                               :quantity nat-int?})
+                           :kind vector?
+                           :min-count 1
+                           :gen-max 3)}))
+
+(gen/sample (s/gen ::order) 5)
+;; ({:due-date #inst "1970-01-01T00:00:00.000-00:00"} 
+    {} 
+    {:purchaser "", :due-date #inst "1969-12-31T23:59:59.999-00:00", 
+     :line-items [{:item-id 2, :quantity 0}]} 
+    {:purchaser "0"}
+    {:due-date #inst "1969-12-31T23:59:59.999-00:00", 
+     :line-items [{:quantity 1} {} {:item-id 2, :quantity 3}]})
 ```
 
 ## Helper functions
