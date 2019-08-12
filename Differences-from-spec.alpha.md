@@ -114,7 +114,8 @@ In the case of closed specs, use `:settings` and a set of schema specs to close:
 ;;=> false
 
 (s/explain ::s {::f "Bugs" ::l "Bunny" ::x 10} {:closed #{::s}})
-#:user{:f "Bugs", :l "Bunny", :x 10} - failed: (subset? (set (keys %)) #{:user/f :user/l})
+#:user{:f "Bugs", :l "Bunny", :x 10} - failed: 
+  (subset? (set (keys %)) #{:user/f :user/l})
 ```
 
 ## Clojure integration
