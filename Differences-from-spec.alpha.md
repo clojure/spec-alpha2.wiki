@@ -92,6 +92,31 @@ Second, calls to `spec*` get routed (via the spec name) to the multimethod `crea
 
 Because this requires implementing the full Spec protocol, this is a significantly higher effort and something that should only be used for new spec ops that can't easily be created as combinations of the core ops.
 
+## Closed spec checking
+
+Spec is primarily concerned with an "open" approach to map validation. s/keys (and now s/schema) defined a set of attributes that can co-occur. s/keys (and now s/select) can be used to specify requirements of maps, but not negative constraints (maps can *only* contain these keys, and no others). Allowing for open maps allows specs to evolve over time. There are more changes coming to better talk about the requires/provide split at the function level.
+
+However, there are a variety of situations where it is useful to do closed spec checking - calling an API known to be fragile in the face of unexpected attributes, verifying user inputs according to a specification, or even just checking for attribute typos. In these cases, you can now enable "closed spec" checking where unspecified keys fail validation. All of the conforming api calls (`s/valid?`, `s/conform`, `s/explain` and similar) now optionally take an additional settings argument. The settings are a map of setting to configuration for that setting.
+
+In the case of closed specs, use `:settings` and a set of schema specs to close:
+
+```clojure
+(s/def ::f string?)
+(s/def ::l string?)
+(s/def ::s (s/schema [::f ::l]))
+
+;; "extra" keys are ok normally - open maps are the default
+(s/valid? ::s {::f "Bugs" ::l "Bunny" ::x 10})
+;;=> true
+
+;; but closed spec checking can be more restrictive
+(s/valid? ::s {::f "Bugs" ::l "Bunny" ::x 10} {:closed #{::s}})
+;;=> false
+
+(s/explain ::s {::f "Bugs" ::l "Bunny" ::x 10} {:closed #{::s}})
+#:user{:f "Bugs", :l "Bunny", :x 10} - failed: (subset? (set (keys %)) #{:user/f :user/l})
+```
+
 ## Clojure integration
 
 Because Clojure itself does not know about spec-alpha2, certain integration features will not work as expected (`doc` won't see the registry, error stack reporting may not print the correct failure location during instrumentation, and macros will not be automatically checked).
