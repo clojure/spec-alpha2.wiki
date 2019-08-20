@@ -11,9 +11,9 @@ In spec 2, we are more strictly separating the worlds of symbolic specs and spec
 * Qualified symbols (predicate function references)
 * Sets of constant values (an enumeration)
 
-The function `s/spec*` takes symbolic specs and returns spec objects (extensions of the Spec protocol) for runtime use. `s/form` is the inverse operation, which takes a spec object and returns a symbolic spec.
+The function `s/resolve-spec` takes symbolic specs and returns spec objects (extensions of the Spec protocol) for runtime use. `s/form` is the inverse operation, which takes a spec object and returns a symbolic spec.
 
-The spec forms are themselves macros, which expand to a call to `spec*` on themselves. The only modification made is that spec form macros accept symbols that are not fully-qualified and will qualify ("explicate") them in the namespace context where they are invoked (at compile-time). This is a convenience for people writing spec forms.
+The spec forms are themselves macros, which expand to a call to `resolve-spec` on themselves. The only modification made is that spec form macros accept symbols that are not fully-qualified and will qualify ("explicate") them in the namespace context where they are invoked (at compile-time). This is a convenience for people writing spec forms.
 
 The spec registry is a stateful runtime construct that provides a mapping from spec names (either qualified keywords or qualified symbols) to spec objects. A new function `s/register` has been added that adds a mapping from name to spec object. `s/def` is a helpful wrapper macro for `s/register` that understands how to interpret all kinds of symbolic specs (not just spec forms), including symbols and sets, which will be wrapped in the helper `s/spec` spec op.
 
@@ -25,7 +25,7 @@ Regex specs (`cat`, `alt`, `*`, `+`, `?`, etc) combine to describe a single sequ
 
 ## Creating Specs Programmatically
 
-The new `s/spec*` functional entry point can be used to construct spec objects from spec forms without invoking the spec op macros or using eval:
+The new `s/resolve-spec` functional entry point can be used to construct spec objects from spec forms without invoking the spec op macros or using eval:
 
 ```clojure
 (require '[clojure.spec-alpha2 :as s])
@@ -34,7 +34,7 @@ The new `s/spec*` functional entry point can be used to construct spec objects f
   "Make or spec where tags match names"
   [& spec-names]
   (let [tag-names (->> spec-names (map name) (map keyword))]
-    (s/spec* (cons `s/or (interleave tag-names spec-names)))))
+    (s/resolve-spec (cons `s/or (interleave tag-names spec-names)))))
 
 (s/def ::a int?)
 (s/def ::b keyword?)
@@ -78,10 +78,10 @@ Custom spec ops can be created and installed with a two-step process. First, cre
 ```clojure
 (defmacro my-spec
   [& opts]
-  `(s/spec* '~(s/explicate (ns-name *ns*) `(my-spec ~@opts))))
+  `(s/resolve-spec '~(s/explicate (ns-name *ns*) `(my-spec ~@opts))))
 ```
 
-Second, calls to `spec*` get routed (via the spec name) to the multimethod `create-spec` that actually creates the spec by reifying the Spec protocol:
+Second, calls to `resolve-spec` get routed (via the spec name) to the multimethod `create-spec` that actually creates the spec by reifying the Spec protocol:
 
 ```clojure
 (defmethod create-spec 'my-ns/my-spec
