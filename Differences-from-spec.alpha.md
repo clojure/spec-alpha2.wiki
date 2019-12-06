@@ -19,9 +19,9 @@ The spec registry is a stateful runtime construct that provides a mapping from s
 
 The spec API functions (`valid?`, `conform`, `explain`, etc) now accept only keywords (spec names), and spec objects. Spec 1 accepted things like function objects (evaluated symbols or anonymous functions) as well - those now must be explicitly wrapped in `s/spec` forms. 
 
-## Spec changes
+## Spec additions and changes
 
-### Nonflowing s/and-
+### Nonflowing s/and- (new)
 
 In spec 1, `s/and` will flow the conformed value through validation/conforming/unform (in reverse), etc. In spec 2, we've added `s/and-` for non-flowing and:
 
