@@ -19,7 +19,56 @@ The spec registry is a stateful runtime construct that provides a mapping from s
 
 The spec API functions (`valid?`, `conform`, `explain`, etc) now accept only keywords (spec names), and spec objects. Spec 1 accepted things like function objects (evaluated symbols or anonymous functions) as well - those now must be explicitly wrapped in `s/spec` forms. 
 
-## Nested regex contexts
+## Spec changes
+
+### Nonflowing s/and-
+
+In spec 1, `s/and` will flow the conformed value through validation/conforming/unform (in reverse), etc. In spec 2, we've added `s/and-` for non-flowing and:
+
+* `s/valid` - validates all preds on original value
+* `s/conform` - returns `s/conform` of first pred on value (+ validates other preds)
+* `s/unform` - returns `s/unform` of first pred on value
+* `s/gen` - gens from first pred, filters only those valid on all subsequent preds (same as `s/and`)
+
+```clojure
+(s/def ::x (s/and- (s/cat :i1 int? :i2 int?) #(apply distinct? %)))
+(s/valid? ::x [1 2])  ;; true
+(s/valid? ::x [1 1])  ;; false
+
+(s/conform ::x [1 2])
+;;=> {:i1 1, :i2 2}
+(s/explain ::x [1 1])
+;; [1 1] - failed: (apply distinct? %) spec: :user/x
+
+(gen/sample (s/gen ::x))
+;;=> ((0 2) (-1 0) [0 -1] (-2 -1) (5 -5) (-8 15) (-3 1) [-1 -24] [-26 -1] [-116 -1])
+
+(s/unform ::x {:i1 1, :i2 2})
+;;=> (1 2)
+```
+
+_We may rename these functions in spec 2: `s/and` will be nonflowing and `s/and->` will be flowing._
+
+### s/cat
+
+s/cat continues to accept all sequential collections but will now generate both sequences and vectors. You can combine s/cat with s/and- to narrow this further:
+
+```clojure
+(s/def ::vcat (s/and- (s/cat :i int?) vector?))
+(s/valid? ::vcat [1]) ;; true
+(s/valid? ::vcat '(1)) ;; false
+
+(s/conform ::vcat [1])
+;;=> {:i 1}
+
+(s/explain ::vcat '(1))
+;; (1) - failed: vector? spec: :user/vcat
+
+(gen/sample (s/gen ::vcat))
+;;=> ([-2] [-1] [-1] [0] [-2] [17] [-7] [2] [-7] [-32])
+```
+
+### Nested regex contexts
 
 Regex specs (`cat`, `alt`, `*`, `+`, `?`, etc) combine to describe a single sequential collection. If the collection contains a nested collection, something needs to be inserted to prevent that combination. In spec 1, this was done with the `s/spec` macro. In spec 2, a new `s/nest` operation serves this purpose and is used only for this.
 
