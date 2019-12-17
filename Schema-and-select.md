@@ -1,4 +1,4 @@
-This is an overview of the new schema and select in spec-alpha2. Everything is subject to change. For other differences from spec.alpha that are not covered here, see: https://github.com/clojure/spec-alpha2/wiki/Differences-from-spec.alpha. 
+This is an overview of the new schema and select in spec 2. Everything is subject to change. For other differences from spec.alpha that are not covered here, see: https://github.com/clojure/spec-alpha2/wiki/Differences-from-spec.alpha. 
 
 # Background
 
@@ -6,11 +6,11 @@ It is probably useful to watch ["Maybe Not"](https://www.youtube.com/watch?v=YR5
 
 All examples below assume spec namespaces have been loaded:
 
-`(require '[clojure.spec-alpha2 :as s] '[clojure.spec-alpha2.gen :as gen])`
+`(require '[clojure.alpha.spec :as s] '[clojure.alpha.spec.gen :as gen])`
 
 # Schemas
 
-It is common to have aggregates of keys that work together to describe the attributes of an entity (User, Company, Order, etc). In spec.alpha, `s/keys` was used to define required and optional attributes. In spec-alpha2, the optionality of these attributes comes out of the selection and *schemas* are used to aggregate attributes into groups that "travel together" to describe one thing. Schemas do not define "required" or "optional" - it's up to selections to declare this in a context.
+It is common to have aggregates of keys that work together to describe the attributes of an entity (User, Company, Order, etc). In spec.alpha, `s/keys` was used to define required and optional attributes. In spec 2, the optionality of these attributes comes out of the selection and *schemas* are used to aggregate attributes into groups that "travel together" to describe one thing. Schemas do not define "required" or "optional" - it's up to selections to declare this in a context.
 
 Schemas have both a symbolic form, and an object form (same as specs). Schemas are also named with fully-qualified keywords and schema objects are managed at runtime in the registry. Schemas are also specs and can be used as such in the API. In spec 1 terms, they are similar to an s/keys with only :opt or :opt-un keys (no :req or :req-un).
 
@@ -101,7 +101,7 @@ Some helper functions have been added (these are largely analogous to the simila
 * `schema*` - takes an explicated symbolic schema and returns a schema object
 * `schema?` - checks whether an object is a schema object
 
-There is also a new protocol clojure.spec-alpha2.protocols/Schema.
+There is also a new protocol clojure.alpha.spec.protocols/Schema.
 
 # Select
 
