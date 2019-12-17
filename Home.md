@@ -1,1 +1,1 @@
-Welcome to the spec-alpha2 wiki!
+Welcome to the alpha.spec wiki!
