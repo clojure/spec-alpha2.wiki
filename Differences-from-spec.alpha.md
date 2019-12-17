@@ -1,4 +1,4 @@
-A summary of differences between spec.alpha and spec-alpha2. Everything is subject to change as spec-alpha2 is a work in progress.
+A summary of differences between spec.alpha and spec 2 (aka alpha.spec). Everything is subject to change as spec 2 is a work in progress.
 
 ## Symbolic specs
 
@@ -77,7 +77,7 @@ Regex specs (`cat`, `alt`, `*`, `+`, `?`, etc) combine to describe a single sequ
 The new `s/resolve-spec` functional entry point can be used to construct spec objects from spec forms without invoking the spec op macros or using eval:
 
 ```clojure
-(require '[clojure.spec-alpha2 :as s])
+(require '[clojure.alpha.spec :as s])
 
 (defn or-of
   "Make or spec where tags match names"
@@ -93,7 +93,7 @@ The new `s/resolve-spec` functional entry point can be used to construct spec ob
 ;; Register using the functional s/register, not s/def
 (s/register ::x (or-of ::a ::b))
 (s/form ::x)
-;; (clojure.spec-alpha2/or :a :user/a :b :user/b)
+;; (clojure.alpha.spec/or :a :user/a :b :user/b)
 ```
 
 ## Implementing Custom Specs
@@ -169,4 +169,4 @@ In the case of closed specs, use `:settings` and a set of schema specs to close:
 
 ## Clojure integration
 
-Because Clojure itself does not know about spec-alpha2, certain integration features will not work as expected (`doc` won't see the registry, error stack reporting may not print the correct failure location during instrumentation, and macros will not be automatically checked).
+Because Clojure itself does not know about spec 2, certain integration features will not work as expected (`doc` won't see the registry, error stack reporting may not print the correct failure location during instrumentation, and macros will not be automatically checked).
